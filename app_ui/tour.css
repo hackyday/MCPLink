@@ -1,0 +1,145 @@
+/* SPDX-License-Identifier: GPL-3.0-or-later */
+/* Keep the tour below the desktop window controls and independent of app boot. */
+#guide-tour[hidden], #zs-tour[hidden], #zs-tour [hidden] { display: none !important; }
+#zs-tour {
+  --zt-loaded: 1;
+  --zt-ink: #061414;
+  --zt-rim: #aacdca40;
+  position: fixed; inset: 0; z-index: 49; isolation: isolate;
+  display: flex; overflow: auto; padding: 16px;
+  background: radial-gradient(ellipse at 50% 0%, var(--accent-glow), transparent 70%), #060d12f5;
+  color: var(--text); line-height: 1.4;
+}
+html[data-native-app="1"] #zs-tour { top: 38px; }
+html[data-accent="doomsday"] #zs-tour {
+  background: linear-gradient(108deg,#051016e8,#081517c9 53%,#071115e3), var(--doom-art) center 24% / cover no-repeat, #061013;
+}
+#zs-tour .zt-card {
+  width: min(584px, 100%); min-width: 0; margin: auto;
+  padding: 20px 26px 24px; border-radius: 22px; border: 1px solid var(--border-strong);
+  background: radial-gradient(ellipse at top left,var(--accent-glow),transparent 59%),var(--surface-solid);
+  box-shadow: inset 0 1px #ffffff18, 0 22px 68px #0007;
+}
+#zs-tour .zt-head, #zs-tour .zt-actions { display: flex; align-items: center; gap: 12px; }
+#zs-tour .zt-label { color: var(--accent); font-size: 13px; font-weight: 700; }
+#zt-count { color: var(--text-muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+#zs-tour .zt-track { display: flex; gap: 5px; margin: 9px 0 20px; }
+#zs-tour .zt-track i { height: 3px; flex: 1; border-radius: 6px; background: var(--border); }
+#zs-tour .zt-track i.filled { background: var(--accent); }
+#zs-tour button {
+  cursor: pointer; font: 600 14px var(--sans); border-radius: 10px;
+  background: transparent; border: 1px solid var(--border); color: var(--text); padding: 10px 18px;
+}
+#zs-tour button:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+#zs-tour #zt-skip { margin: 0 -8px 0 auto; font-size: 13px; color: var(--text-muted); border: 0; padding: 7px 8px; }
+#zs-tour #zt-skip:hover, #zs-tour #zt-back:hover { background: var(--surface-hover); color: var(--text); }
+#zs-tour #zt-next, #zs-tour #zt-demo {
+  background: var(--grad-main, var(--accent)); color: var(--zt-ink);
+  box-shadow: inset 0 1px #ffffff75; border-color: transparent; font-weight: 700;
+}
+#zs-tour #zt-next { margin-left: auto; min-width: 102px; }
+#zs-tour #zt-next:hover, #zs-tour #zt-demo:enabled:hover { filter: brightness(1.1); }
+#zt-title { font-size: clamp(22px, 4vw, 26px); margin: 21px 0 6px; letter-spacing: -.035em; line-height: 1.2; }
+#zt-caption { margin: 0 0 20px; color: var(--text-muted); line-height: 1.55; font-size: 14px; min-height: 3.1em; }
+
+/* Miniature ZeroScript desktop and browser. Both use the installed logo and theme. */
+#zs-tour .zt-scene {
+  border: 1px solid var(--border-strong); border-radius: 14px; overflow: hidden;
+  background: #0c141a; color: #f3fbf9; font-size: 12px; user-select: none;
+}
+#zs-tour .zt-logo { width: 18px; height: 15px; object-fit: contain; }
+#zs-tour svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+#zs-tour .zt-chrome, #zs-tour .zt-address, #zs-tour .zt-bar, #zs-tour .zt-bar b,
+#zs-tour .zt-composer, #zs-tour .zt-ready, #zs-tour .zt-status, #zs-tour .zt-rail > *,
+#zs-tour .zt-tabs, #zs-tour .zt-home { display: flex; align-items: center; gap: 7px; }
+#zs-tour .zt-chrome {
+  height: 38px; padding: 0 14px; background: #1b272d; border-bottom: 1px solid var(--zt-rim);
+  font-size: 11px; color: #d9e3e6; font-weight: 600;
+}
+#zs-tour .zt-far { margin-left: auto; font-size: 14px; }
+#zs-tour .zt-app { display: flex; gap: 13px; padding: 12px; }
+#zs-tour .zt-rail { padding: 8px; border-radius: 9px; border: 1px solid var(--zt-rim); background: #132126; font-size: 11px; }
+#zs-tour .zt-rail > * { padding: 6px; white-space: nowrap; border-radius: 6px; }
+#zs-tour .zt-rail b { font-size: 12px; margin-bottom: 8px; }
+#zs-tour .zt-rail span:nth-child(2), #zs-tour .zt-ready, #zs-tour .zt-tabs b {
+  background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent-border);
+}
+#zs-tour .zt-main { flex: 1; min-width: 0; }
+#zs-tour .zt-home { justify-content: space-between; font-weight: 700; font-size: 15px; }
+#zs-tour .zt-ready { font-size: 10px; text-transform: uppercase; border-radius: 14px; padding: 5px 9px; }
+#zs-tour .zt-ready i, #zs-tour .zt-status i { width: 6px; height: 6px; background: currentColor; border-radius: 50%; }
+#zs-tour .zt-tabs { margin: 7px 0; gap: 12px; color: #d1dcdd; font-size: 11px; }
+#zs-tour .zt-tabs b { padding: 4px 9px; border-radius: 6px; }
+#zs-tour .zt-hero {
+  display: flex; flex-direction: column; justify-content: center; height: 92px;
+  font-size: 18px; font-weight: 750; letter-spacing: -.025em; line-height: 1.25;
+  border-radius: 9px; border: 1px solid var(--zt-rim); background: linear-gradient(115deg,#101c24,var(--accent-glow));
+  padding: 0 14px; text-shadow: 0 1px 4px #000;
+}
+html[data-accent="doomsday"] #zs-tour .zt-hero {
+  background: linear-gradient(90deg,#08151b 0%,#08151be8 42%,transparent 76%),var(--doom-art) 130% 24% / 80% auto no-repeat, #08151b;
+}
+#zs-tour .zt-hero strong { color: var(--accent); }
+
+#zs-tour .zt-address {
+  background: #0d171e; border-radius: 16px; margin: 0 8px; padding: 4px 12px;
+  color: #d2e3e5; flex: 1; font-weight: 500;
+}
+#zs-tour .zt-address svg { width: 13px; }
+#zs-tour .zt-web { padding: 0 18px 16px; background: #121518; }
+#zs-tour .zt-question { height: 72px; display: grid; place-items: center; font-size: 18px; font-weight: 600; letter-spacing: -.03em; }
+#zs-tour .zt-bar {
+  position: relative; border-radius: 12px; padding: 7px 10px; min-height: 47px;
+  background: linear-gradient(108deg,#182d30,#0e1d21); border: 1px solid var(--accent-border);
+  gap: 10px; white-space: nowrap; font-size: 11px;
+}
+html[data-accent="doomsday"] #zs-tour .zt-bar {
+  background: linear-gradient(100deg,#112324 10%,#0c1e1dd9 43%,#102526aa 55%,#0b1719 91%),var(--doom-art) center 23% / 58% auto no-repeat, #112323;
+}
+#zs-tour .zt-bar b:first-child { font-size: 12px; gap: 5px; }
+#zs-tour .zt-status { margin-right: auto; color: #cee1dc; font-weight: 600; border-radius: 13px; padding: 5px 8px; background: #091718c7; }
+#zs-tour #zt-demo { position: relative; border-radius: 7px; padding: 6px 10px; font-size: 12px; }
+#zs-tour #zt-demo:disabled { cursor: default; opacity: .8; }
+#zs-tour .zt-model, #zs-tour .zt-new { font-weight: 600; border: 1px solid var(--zt-rim); border-radius: 8px; padding: 5px 9px; }
+#zs-tour .zt-composer {
+  gap: 12px; background: #292c30; border: 1px solid #ffffff14; color: #c8cdcf;
+  border-radius: 25px; padding: 7px 9px 7px 14px; margin-top: 9px; font-size: 13px; height: 42px;
+}
+#zs-tour .zt-send { background: #e8eeef; color: #121719; margin-left: auto; border-radius: 50%; width: 25px; height: 25px; padding: 5px; }
+#zs-tour[data-step="2"] .zt-address, #zs-tour[data-step="3"] #zt-demo, #zs-tour[data-step="4"] .zt-status {
+  box-shadow: 0 0 0 2px #0d1a1c, 0 0 0 4px var(--accent), 0 0 18px var(--accent-glow);
+}
+#zs-tour[data-step="3"] #zt-demo::after {
+  content: ""; position: absolute; right: 6px; bottom: -16px; pointer-events: none;
+  width: 17px; height: 22px; background: white; transform: rotate(-15deg);
+  clip-path: polygon(0 0, 100% 56%, 56% 63%, 78% 91%, 54% 100%, 32% 69%, 0 96%);
+}
+#zs-tour[data-step="4"] .zt-status { color: var(--green); }
+#zs-tour[data-step="4"] .zt-composer { color: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-motion="off"]) #zs-tour:not([hidden]) .zt-card { animation: zt-in 110ms ease-out; }
+}
+@keyframes zt-in { from { opacity: .7; transform: translateY(3px); } }
+@media (max-width: 570px) {
+  #zs-tour { padding: 8px; }
+  #zs-tour .zt-card { padding: 14px; }
+  #zs-tour .zt-rail, #zs-tour .zt-model { display: none; }
+  #zs-tour .zt-web { padding-inline: 10px; }
+  #zs-tour .zt-bar { gap: 6px; }
+}
+@media (max-width: 414px) {
+  #zs-tour .zt-bar b:first-child span, #zs-tour .zt-new, #zs-tour .zt-tabs span { display: none; }
+  #zs-tour .zt-address { margin: 0; }
+  #zs-tour .zt-question { font-size: 16px; }
+  #zs-tour .zt-composer { gap: 7px; font-size: 12px; }
+}
+@media (max-height: 545px) {
+  #zs-tour { padding-block: 6px; }
+  #zs-tour .zt-card { padding-block: 10px; }
+  #zs-tour .zt-track { margin-block: 4px 10px; }
+  #zt-title { margin-top: 10px; }
+  #zt-caption { margin-bottom: 10px; }
+  #zs-tour .zt-question { height: 47px; }
+  #zs-tour .zt-hero { height: 67px; }
+}

@@ -1,0 +1,2 @@
+BASE=v1.9.6
+MCPLink 1.9.6-mcplink
