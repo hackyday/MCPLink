@@ -1,0 +1,4 @@
+project_id = "zeroscript-account-service"
+
+[functions.zeroscript-presence]
+verify_jwt = true

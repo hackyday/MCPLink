@@ -1,0 +1,19 @@
+{
+  "userName": "Ali",
+  "minimizeToTray": true,
+  "autoOpenWindow": true,
+  "appPort": 17614,
+  "accentTheme": "indigo",
+  "liquidGlass": false,
+  "liquidBackdrop": "sunset",
+  "glassStyle": "frosted",
+  "ambientMotion": true,
+  "soundEnabled": true,
+  "favoriteProviders": [
+    "claude",
+    "deepseek",
+    "gemini"
+  ],
+  "globalPrompt": "",
+  "customPrompts": []
+}
